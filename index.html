@@ -3,7 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B7KKVEKF6C"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-B7KKVEKF6C');
+
+    </script>
     <!-- SEO Meta Tags for Google Search -->
     <title>Devendar Kumavat | AI & ML Engineer</title>
     <meta name="description" content="Portfolio of Devendar Kumavat - Generative AI & Machine Learning Engineer specializing in RAG Pipelines, Computer Vision (YOLOv8, CNN), and scalable FastAPI backends.">
@@ -1585,9 +1593,49 @@
                         });
                     }
                 }
-                loadImages(); 
+            loadImages(); 
             });
         });
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // 1. Saare Project Live Demo & Source clicks track karne ke liye
+        document.querySelectorAll('.project-card .btn-action').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const card = btn.closest('.project-card');
+            const projectName = card ? card.querySelector('h4')?.innerText.trim() : 'Unknown Project';
+            const actionType = btn.innerText.trim();
+
+            if (typeof gtag === 'function') {
+              gtag('event', 'project_click', {
+                project_name: projectName,
+                button_type: actionType,
+                destination_url: btn.href
+              });
+            }
+          });
+        });
+
+        // 2. Resume Download track karne ke liye
+        document.querySelectorAll('a[href*="DKResume.pdf"]').forEach(link => {
+          link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+              gtag('event', 'resume_download', { file_name: 'DKResume.pdf' });
+            }
+          });
+        });
+
+        // 3. Contact Form Submit track karne ke liye
+        const contactForm = document.getElementById('ai-contact-form');
+        if (contactForm) {
+          contactForm.addEventListener('submit', () => {
+            if (typeof gtag === 'function') {
+              gtag('event', 'contact_form_submit');
+            }
+          });
+        }
+      });
     </script>
 </body>
 </html>
