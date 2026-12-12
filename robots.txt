@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devendarkumavat.com/sitemap.xml
